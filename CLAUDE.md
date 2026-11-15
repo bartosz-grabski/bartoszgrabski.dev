@@ -29,6 +29,9 @@ nvm use                     # Switch to the Node version defined in .nvmrc
 
 ## Deploy
 
+See `DEPLOYMENT.md` for full details.
+
+- **Website** (`apps/web`) deploys to production **automatically on every push to `main`** (Cloudflare Git integration on the `bartoszgrabski` Worker). Sanity publishes and a daily cron (`apps/deploy-trigger`) also trigger rebuilds. Don't run a manual `wrangler deploy` unless the user asks.
 - **Studio** is self-hosted on Cloudflare Workers (static assets) at https://admin.bartoszgrabski.dev. Config: `apps/studio/wrangler.jsonc`. Deploy with `npm run deploy:studio` (Node 22, wrangler logged in). The old Sanity-hosted deploy is still available as `npm run deploy:sanity --workspace=apps/studio`.
 - New Studio origins must be added to Sanity CORS: `sanity cors add <origin> --credentials`.
 
