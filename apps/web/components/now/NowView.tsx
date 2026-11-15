@@ -2,17 +2,15 @@
 import { useLang } from '@/lib/i18n'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { RichText } from '@/components/ui/RichText'
-import { GoodreadsBooks } from './GoodreadsBooks'
+import { ReadingList } from './ReadingList'
 import type { Now } from '@/lib/types'
-import type { Book } from '@/lib/goodreads'
 
 interface NowViewProps {
   now: Now
-  books: Book[]
   asOf: string
 }
 
-export function NowView({ now, books, asOf }: NowViewProps) {
+export function NowView({ now, asOf }: NowViewProps) {
   const { T, t, lang } = useLang()
   const asOfFormatted = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-US', {
     month: 'long', year: 'numeric',
@@ -58,7 +56,7 @@ export function NowView({ now, books, asOf }: NowViewProps) {
         <div className="now-row">
           <dt>{T.sections.reading}</dt>
           <dd>
-            <GoodreadsBooks books={books.length > 0 ? books : now.reading as Book[]} />
+            <ReadingList books={now.reading} />
           </dd>
         </div>
 

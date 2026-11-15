@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { fetchNow } from '@/lib/queries'
-import { fetchCurrentlyReading } from '@/lib/goodreads'
 import { NowView } from '@/components/now/NowView'
 import { isLocale, defaultLocale, type Locale } from '@/lib/site'
 import { sectionMetadata, BreadcrumbJsonLd, type SectionMeta } from '@/lib/seo'
@@ -29,19 +28,13 @@ export async function generateMetadata({
 export default async function NowPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const locale: Locale = isLocale(lang) ? lang : defaultLocale
-  const [now, goodreads] = await Promise.all([fetchNow(), fetchCurrentlyReading()])
-
-  const sanityDate = now._updatedAt
-  const goodreadsDate = goodreads.updatedAt
-  const asOf =
-    goodreadsDate && (!sanityDate || new Date(goodreadsDate) > new Date(sanityDate))
-      ? goodreadsDate
-      : sanityDate ?? new Date().toISOString()
+  const now = await fetchNow()
+  const asOf = now._updatedAt ?? new Date().toISOString()
 
   return (
     <>
       <BreadcrumbJsonLd locale={locale} section="now" name={META[locale].title} />
-      <NowView now={now} books={goodreads.books} asOf={asOf} />
+      <NowView now={now} asOf={asOf} />
     </>
   )
 }

@@ -28,7 +28,7 @@ export const nowSchema = defineType({
     }),
     defineField({
       name: 'reading',
-      title: 'Reading (fallback when Goodreads proxy unavailable)',
+      title: 'Reading',
       type: 'array',
       of: [{
         type: 'object',

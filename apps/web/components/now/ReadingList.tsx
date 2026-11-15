@@ -1,10 +1,10 @@
-import type { Book } from '@/lib/goodreads'
+import type { NowBook } from '@/lib/types'
 
-interface GoodreadsBooksProps {
-  books: Book[]
+interface ReadingListProps {
+  books: NowBook[]
 }
 
-export function GoodreadsBooks({ books }: GoodreadsBooksProps) {
+export function ReadingList({ books }: ReadingListProps) {
   return (
     <>
       {books.map((book, i) => (

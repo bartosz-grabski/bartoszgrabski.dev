@@ -9,7 +9,7 @@ Personal website for Bartosz Grabski — a monorepo with two apps:
 
 **Sanity** is the CMS. All content (resume, "now" page, site settings, social channels) is defined as schemas in `apps/studio/schemas/` and fetched in the frontend via GROQ queries in `apps/web/lib/queries.ts`. The Sanity client is in `apps/web/lib/sanity.ts`.
 
-**Goodreads** — currently-reading books are fetched from a proxy URL (`GOODREADS_PROXY_URL` env var) in `apps/web/lib/goodreads.ts`. Falls back to mock data if unavailable.
+**Reading list** on the Now page comes from the Sanity `now.reading` field (edited in Studio); there is no Goodreads integration.
 
 ## Dev
 
