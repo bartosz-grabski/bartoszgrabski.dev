@@ -1,15 +1,17 @@
 import type { MetadataRoute } from 'next'
 import { locales, sections, localeUrl, defaultLocale } from '@/lib/site'
+import { fetchContentDates } from '@/lib/queries'
+import { sectionLastModified } from '@/lib/lastModified'
 
 export const dynamic = 'force-static'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  // One entry per locale × section, each carrying hreflang alternates so search
-  // engines treat /en/<x> and /pl/<x> as translations of the same page.
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const dates = await fetchContentDates()
+
   return locales.flatMap((locale) =>
     sections.map((section) => ({
       url: localeUrl(locale, section),
-      lastModified: new Date(),
+      lastModified: sectionLastModified(section, dates),
       changeFrequency: 'monthly' as const,
       priority: section === '' ? 1 : 0.8,
       alternates: {

@@ -83,6 +83,26 @@ export const fetchServices = cache(async function fetchServices(): Promise<Servi
   `)
 })
 
+/** Latest published `_updatedAt` per content group, for sitemap <lastmod>. */
+export interface ContentDates {
+  /** Docs rendered by the locale layout on every page. */
+  shared: string | null
+  services: string | null
+  now: string | null
+}
+
+const published = '!(_id in path("drafts.**"))'
+const latest = (types: string) =>
+  `*[_type in [${types}] && ${published}] | order(_updatedAt desc)[0]._updatedAt`
+
+export const fetchContentDates = cache(async function fetchContentDates(): Promise<ContentDates> {
+  return fetchFresh(`{
+    "shared": ${latest('"resume", "siteSettings", "uiStrings"')},
+    "services": ${latest('"services"')},
+    "now": ${latest('"now"')}
+  }`)
+})
+
 export const fetchNow = cache(async function fetchNow(): Promise<Now> {
   return fetchFresh(`
     *[_type == "now"][0]{
