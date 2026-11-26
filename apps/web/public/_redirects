@@ -1,0 +1,5 @@
+# Unprefixed section paths (old links, guesses) → default-locale pages.
+# Google Search Console reported /contact as a 404.
+/contact  /en/contact  301
+/cv       /en/cv       301
+/now      /en/now      301
