@@ -10,12 +10,17 @@ const SECTION_SOURCES: Record<Section, (keyof ContentDates)[]> = {
 }
 
 /**
- * Real last-modified date for a page: the newest `_updatedAt` among the Sanity
- * documents it renders. Undefined when no date is known, so the sitemap omits
- * <lastmod> instead of claiming the page changed at build time.
+ * Real last-modified date for a page: the newest of the Sanity documents it
+ * renders (`_updatedAt`) and the last code change to the web app (commit date).
+ * Undefined when no date is known, so the sitemap omits <lastmod> instead of
+ * claiming the page changed at build time.
  */
-export function sectionLastModified(section: Section, dates: ContentDates): string | undefined {
-  const candidates = [dates.shared, ...SECTION_SOURCES[section].map((key) => dates[key])]
+export function sectionLastModified(
+  section: Section,
+  dates: ContentDates,
+  codeUpdatedAt?: string | null,
+): string | undefined {
+  const candidates = [dates.shared, ...SECTION_SOURCES[section].map((key) => dates[key]), codeUpdatedAt]
   const times = candidates.filter((d): d is string => !!d).map((d) => Date.parse(d)).filter((t) => !Number.isNaN(t))
   return times.length ? new Date(Math.max(...times)).toISOString() : undefined
 }

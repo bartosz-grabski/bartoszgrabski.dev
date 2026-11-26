@@ -20,6 +20,19 @@ describe('sectionLastModified', () => {
     expect(sectionLastModified('contact', dates)).toBe('2026-10-01T10:00:00.000Z')
   })
 
+  it('uses the code change date when it is newer than all content', () => {
+    expect(sectionLastModified('cv', dates, '2026-11-26T14:00:00+01:00')).toBe('2026-11-26T13:00:00.000Z')
+  })
+
+  it('keeps the content date when the code change is older', () => {
+    expect(sectionLastModified('', dates, '2026-01-01T00:00:00Z')).toBe('2026-11-20T08:30:00.000Z')
+  })
+
+  it('uses the code date alone when Sanity has no dates', () => {
+    expect(sectionLastModified('now', { shared: null, services: null, now: null }, '2026-11-26T13:00:00Z'))
+      .toBe('2026-11-26T13:00:00.000Z')
+  })
+
   it('returns undefined when no dates are known', () => {
     expect(sectionLastModified('', { shared: null, services: null, now: null })).toBeUndefined()
   })
