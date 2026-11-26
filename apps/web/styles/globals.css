@@ -134,6 +134,7 @@ button { font-family: inherit; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
+  text-decoration: none;
   transition: background 150ms ease, border-color 150ms ease;
 }
 .theme-toggle:hover { background: var(--accent-soft); border-color: var(--accent); }

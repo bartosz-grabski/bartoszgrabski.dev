@@ -1,7 +1,8 @@
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLang } from '@/lib/i18n'
 import type { Lang } from '@/lib/strings'
-import { sectionFromPath } from '@/lib/site'
+import { sectionFromPath, swapLocale } from '@/lib/site'
 import type { Resume, Bilingual, Channel } from '@/lib/types'
 
 interface MastheadProps {
@@ -32,7 +33,7 @@ function formatLocation(location: { city?: string; countryCode?: string }, lang:
 }
 
 export function Masthead({ resume, theme, onToggleTheme, availabilityLabel, channels, calendarUrl }: MastheadProps) {
-  const { lang, setLang, T, t } = useLang()
+  const { lang, T, t } = useLang()
   const pathname = usePathname()
   const [first, ...rest] = resume.basics.name.split(' ')
   const otherLang = lang === 'en' ? 'pl' : 'en'
@@ -67,9 +68,12 @@ export function Masthead({ resume, theme, onToggleTheme, availabilityLabel, chan
           ))}
         </ul>
         <div className="header-actions no-print">
-          <button
+          {/* A real <a href> (not a button) so crawlers can discover the
+              other-language version of each page. */}
+          <Link
             className="theme-toggle"
-            onClick={() => setLang(otherLang)}
+            href={swapLocale(pathname, otherLang)}
+            hrefLang={otherLang}
             aria-label={`Switch to ${otherLang.toUpperCase()}`}
           >
             <span className="lang-pill">
@@ -77,7 +81,7 @@ export function Masthead({ resume, theme, onToggleTheme, availabilityLabel, chan
               <span className="sep">/</span>
               <span className={lang === 'pl' ? 'on' : ''}>PL</span>
             </span>
-          </button>
+          </Link>
           <button
             className="theme-toggle"
             onClick={onToggleTheme}
