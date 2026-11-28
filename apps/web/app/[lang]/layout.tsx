@@ -25,15 +25,15 @@ const jetbrainsMono = JetBrains_Mono({
 
 const META: Record<Locale, { title: string; description: string; ogLocale: string }> = {
   en: {
-    title: 'Bartosz Grabski — Fullstack Developer',
+    title: 'Bartosz Grabski — Software Engineer',
     description:
-      'Bartosz Grabski — fullstack developer in Kraków, Poland. I build web apps end to end with TypeScript, React, Next.js and Node. Open to freelance and contract work.',
+      'Software engineer in Kraków building apps end to end — from UI to backend — and integrating AI across the spectrum. Open to freelance and contract work.',
     ogLocale: 'en_US',
   },
   pl: {
-    title: 'Bartosz Grabski — Programista Fullstack',
+    title: 'Bartosz Grabski — Inżynier Oprogramowania',
     description:
-      'Bartosz Grabski — programista fullstack z Krakowa. Tworzę aplikacje webowe od początku do końca w TypeScript, React, Next.js i Node. Otwarty na współpracę freelance i kontraktową.',
+      'Inżynier oprogramowania z Krakowa. Buduję aplikacje od frontu po backend i integruję AI w szerokim zakresie. Otwarty na współpracę freelance i kontraktową.',
     ogLocale: 'pl_PL',
   },
 }

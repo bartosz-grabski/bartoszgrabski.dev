@@ -16,7 +16,7 @@ const faviconDataUri = `data:image/png;base64,${readFileSync(
 
 // Applies to every route under /[lang]. Rendered to a static PNG at build time.
 export const dynamic = 'force-static'
-export const alt = 'Bartosz Grabski — Fullstack Developer'
+export const alt = 'Bartosz Grabski — Software Engineer'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

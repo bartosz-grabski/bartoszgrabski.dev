@@ -60,7 +60,7 @@ export async function GET() {
 
 > ${summary}
 
-Personal site and CV of ${basics.name}, a fullstack developer based in ${location}. Available in English and Polish. Open to freelance and contract work.
+Personal site and CV of ${basics.name}, a software engineer based in ${location}. Available in English and Polish. Open to freelance and contract work.
 
 ## Pages
 

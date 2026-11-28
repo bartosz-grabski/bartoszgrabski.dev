@@ -8,12 +8,12 @@ const META: Record<Locale, SectionMeta> = {
   en: {
     title: 'CV',
     description:
-      'CV of Bartosz Grabski — fullstack developer in Kraków, Poland. Experience, skills, education and talks. Available as PDF or JSON.',
+      'CV of Bartosz Grabski — software engineer in Kraków, Poland. Experience, skills, education and talks. Available as PDF or JSON.',
   },
   pl: {
     title: 'CV',
     description:
-      'CV Bartosza Grabskiego — programisty fullstack z Krakowa. Doświadczenie, umiejętności, wykształcenie i wystąpienia. Do pobrania jako PDF lub JSON.',
+      'CV Bartosza Grabskiego — inżyniera oprogramowania z Krakowa. Doświadczenie, umiejętności, wykształcenie i wystąpienia. Do pobrania jako PDF lub JSON.',
   },
 }
 
