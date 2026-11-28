@@ -1,4 +1,5 @@
 import { validateContactPayload } from './validateContactPayload'
+import { rootRedirect } from './rootRedirect'
 
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 const CONTACT_TO = 'hello@bartoszgrabski.dev'
@@ -53,6 +54,9 @@ function escapeHtml(value: string): string {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
+    if (url.pathname === '/' && (request.method === 'GET' || request.method === 'HEAD')) {
+      return rootRedirect(request)
+    }
     if (request.method !== 'POST' || url.pathname !== '/api/contact') {
       return new Response('Not found', { status: 404 })
     }
